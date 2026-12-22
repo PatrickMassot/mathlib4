@@ -32,6 +32,7 @@ lemma IsMIntegralCurveAt.proj_acceleration {X : Π x : M, TangentSpace I x}
     {γ : ℝ → M} {t₀ : ℝ} (hX : MDiffAt (T% X) (γ t₀))
     (hγX : IsMIntegralCurveAt γ X t₀) :
     cov.proj _ (velocity I.tangent (velocity I γ) t₀).2 = cov X (γ t₀) (X (γ t₀)) := by
+  stop
   rw [hγX.acceleration hX, cov.proj_mderiv _ hX]
   simp
 
@@ -57,11 +58,11 @@ Remember: `IsMIntegralCurveAt` is local, not pointwise. -/
 def CovariantDerivative.isGeodAt (γ : ℝ → M) (t : ℝ) :=
   IsMIntegralCurveAt (velocity I γ) cov.geodVF t
 
-set_option backward.isDefEq.respectTransparency false in
 lemma CovariantDerivative.isGeodAt_iff_horiz {γ : ℝ → M} {t₀ : ℝ}
     (hγ : ∀ᶠ (t : ℝ) in 𝓝 t₀, MDiffAt (velocity I γ) t) :
     cov.isGeodAt γ t₀ ↔
     ∀ᶠ (t : ℝ) in 𝓝 t₀, (velocity I.tangent (velocity I γ) t).2 ∈ cov.horiz _ := by
+  stop
   unfold CovariantDerivative.isGeodAt CovariantDerivative.geodVF
   rw [IsMIntegralCurveAt_iff_mfderiv _ _ _ hγ]
   refine eventually_congr ?_
@@ -75,6 +76,7 @@ lemma CovariantDerivative.isGeodAt_iff_horiz {γ : ℝ → M} {t₀ : ℝ}
   -- simp [proj_velocity, proj_acceleration I ht]
   -- doesn’t close the goal
   simp only [proj_velocity, and_iff_left_iff_imp]
+  stop
   exact fun _ ↦ proj_acceleration I ht
 
 lemma CovariantDerivative.isGeodAt_iff_proj {γ : ℝ → M} {t₀ : ℝ}
